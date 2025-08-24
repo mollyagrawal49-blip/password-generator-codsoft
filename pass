@@ -1,0 +1,18 @@
+import random
+import string
+
+def generate_password(length, use_special=True):
+    characters = string.ascii_letters + string.digits
+    if use_special:
+        characters += string.punctuation
+
+    password = ''.join(random.choice(characters) for _ in range(length))
+    return password
+
+print("=== Password Generator ===")
+length = int(input("Enter desired password length: "))
+special = input("Include special characters? (y/n): ").lower() == 'y'
+
+password = generate_password(length, use_special=special)
+print(f"Generated Password: {password}")
+
